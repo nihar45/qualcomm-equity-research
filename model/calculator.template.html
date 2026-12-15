@@ -11,7 +11,7 @@ strong{display:block;margin:5px 0;font-size:2rem;color:#a0ead4}.scroll{overflow:
 @media(max-width:780px){section{display:flex;flex-direction:column;gap:12px}article,aside{width:100%}h1{font-size:2rem}header{font-size:11px}.metrics{padding:14px;gap:10px}strong{font-size:1.65rem}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}aside>*{min-width:0}aside h2,aside small{grid-column:1/-1}label{font-size:13px}output{float:none;display:block}}
 </style>
 <main>
-<header><span>QCOM &nbsp; / &nbsp; NASDAQ</span><span>14 DEC 2026 &nbsp; · &nbsp; USD</span></header>
+<header><span>QCOM &nbsp; / &nbsp; NASDAQ</span><span>15 DEC 2026 &nbsp; · &nbsp; USD</span></header>
 <h1>What does Qualcomm’s price require?</h1>
 <p>Start with the base case. Set FY29 data center sales to $15B, then raise IoT to $15B. Watch how much of the gap to the closing price each step explains.</p>
 <section><aside><h2>Assumptions</h2>
@@ -28,7 +28,7 @@ strong{display:block;margin:5px 0;font-size:2rem;color:#a0ead4}.scroll{overflow:
 <details open><summary>How to read the implied margin</summary><p id="explain"></p>
 <p>The solver phases a margin change into the chip division over three years, then carries the resulting consolidated profit margin forward with the same operating leverage. Several combinations of revenue, cost and discount rates can explain a single stock price.</p></details>
 <details><summary>Definitions and sources</summary><p>QCT is the chip business. EBT is pretax income. FCFF equals after-tax operating income less net capital spending and incremental working capital. PV discounts those cash flows to the valuation date. The first PV uses 78% of annual cash flow. Terminal reinvestment equals growth divided by an 18% return on incremental capital.</p>
-<p>Inputs come from Qualcomm’s FY2026 10-K, Q4 release, call and November financing, plus the December 14 Nasdaq close and 10-year Treasury yield. See the report and docs/sources.md for source links and assumptions. Dollar figures use unrounded inputs.</p></details></article></section>
+<p>Inputs come from Qualcomm’s FY2026 10-K, Q4 release, call and November financing, plus the December 15 close, US Treasury yield, S&P Global five-year beta and Kroll US risk premium. See the report and docs/sources.md for source links and assumptions. Dollar figures use unrounded inputs.</p></details></article></section>
 </main>
 <script>
 /* bundled inputs */
@@ -36,7 +36,7 @@ const byId = id => document.getElementById(id);
 const num = x => x.toFixed(2);
 const percent = x => num(x * 100) + '%';
 const controls = [
-  ['price','Share price ($)',60,240,0.05], ['rate','WACC (%)',7,14,0.0001],
+  ['price','Share price ($)',50,240,0.01], ['rate','WACC (%)',7,16,0.0001],
   ['growth','Terminal growth (%)',0,5,0.1], ['apple','FY26 Apple proxy ($B)',2,7,0.1],
   ['dc','FY29 data center ($B)',0,25,0.1], ['dcRate','FY29 DC margin (%)',0,40,1],
   ['iot','FY29 IoT ($B)',5,20,0.1], ['auto','FY29 automotive ($B)',4,16,0.1],

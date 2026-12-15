@@ -20,7 +20,7 @@
     "investments": 1.982, "dilutedEps": 12.70
   },
   "market": {
-    "closeDate": "2026-12-14", "price": 148.35, "sharesDate": "2026-11-02", "shares": 1.070,
-    "treasury10y": 0.0486, "newNotes": 4.0
+    "closeDate": "2026-12-15", "price": 145.98, "sharesDate": "2026-11-02", "shares": 1.070,
+    "treasury10y": 0.0484, "newNotes": 4.0
   }
 }

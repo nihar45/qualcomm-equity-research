@@ -36,3 +36,20 @@ test('Reject divergent perpetuities and invalid sales', () => {
     assert.throws(() => value(data, common, cases.Base, options), RangeError);
   }
 });
+
+const { compare } = require('../model/competition');
+const peerData = require('../data/competition.json');
+test('Peer snapshot uses the quote date, excludes QCOM from the median and matches beta', () => {
+  assert.equal(peerData.asOf, data.market.closeDate);
+  near(peerData.companies[0].beta5y, common.beta);
+  const peers = compare(data, common, cases.Base);
+  near(peers.multiples.forwardPE.median, (13.80 + 17.71) / 2);
+  near(peers.multiples.evEbitda.median, (12.78 + 27.08) / 2);
+  near(peers.autoGap.latest, 0.08);
+  assert.deepEqual(peers.unitGap, [9, 10, 11, 8, 5]);
+});
+test('Implied cost of capital recovers the close and the higher beta reduces value', () => {
+  const { impliedWacc, sensitivity } = compare(data, common, cases.Base);
+  near(value(data, common, cases.Base, { wacc: impliedWacc }).perShare, data.market.price);
+  assert.ok(sensitivity.observed.fairValue < sensitivity.priorBeta.fairValue);
+});

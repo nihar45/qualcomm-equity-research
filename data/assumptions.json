@@ -1,6 +1,6 @@
 {
   "common": {
-    "tax": 0.17, "beta": 1.2, "erp": 0.0475, "debtCost": 0.055, "terminalGrowth": 0.03,
+    "tax": 0.17, "beta": 1.73, "erp": 0.05, "debtCost": 0.055, "terminalGrowth": 0.03,
     "terminalRoic": 0.18, "wcRate": 0.15, "investmentCredit": 0.5,
     "netCapexRate": [0.022, 0.018, 0.014, 0.012, 0.011, 0.010, 0.009, 0.008],
     "appleProxy": 4.5, "stub": 0.78, "otherSales": 0.25,

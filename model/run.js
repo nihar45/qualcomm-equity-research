@@ -14,7 +14,7 @@ for (const [name, scenario] of Object.entries(cases)) {
   console.log(name, forecast.perShare.toFixed(2), 'USD/share');
 }
 
-const sensitivity = [0.085, 0.0925, rate, 0.105, 0.1125].map(wacc => ({
+const sensitivity = [0.095, 0.11, rate, 0.135, 0.145].map(wacc => ({
   wacc, prices: [0.02, 0.025, 0.03, 0.035, 0.04].map(terminalGrowth =>
     value(data, common, base, { wacc, terminalGrowth }).perShare),
   requiredMargin: reverse(data, common, base, { wacc }).margin
@@ -41,6 +41,7 @@ stress('delay', common, { ...base, dc: [3, 5, 8], dcMargin: [-0.12, -0.05, 0.12]
 stress('targetMix', common, { ...base, auto: [8.2, 9.2, 10], iot: [8, 9.4, 15], dc: [5, 8, 15] });
 stress('targetMargin', common, base, { marginShift: 0.30 - results.Base.years[2].qctMargin });
 stress('legacyFlat', common, { ...base, legacyAdjustment: [0, 0, 0] });
-const report = { capital: capital(data, common), results, sensitivity, frontier, stresses };
+const { compare } = require('./competition');
+const report = { competition: compare(data, common, base), capital: capital(data, common), results, sensitivity, frontier, stresses };
 fs.mkdirSync(folder, { recursive: true });
 fs.writeFileSync(path.join(folder, 'valuation.json'), JSON.stringify(report, null, 2) + '\n');

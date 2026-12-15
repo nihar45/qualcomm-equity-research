@@ -1,0 +1,27 @@
+{
+  "asOf": "2026-12-15",
+  "source": "S&P Global Market Intelligence via Stock Analysis, local closing snapshots. See docs/sources.md, references 16 to 20.",
+  "companies": [
+    {"name":"Qualcomm","ticker":"QCOM","trailingPE":11.49,"forwardPE":15.17,"evEbitda":15.66,"beta5y":1.73},
+    {"name":"MediaTek","ticker":"2454.TW","trailingPE":53.94,"forwardPE":24.14,"evEbitda":42.93,"beta5y":2.03},
+    {"name":"NXP","ticker":"NXPI","trailingPE":19.02,"forwardPE":13.80,"evEbitda":12.78,"beta5y":1.84},
+    {"name":"Broadcom","ticker":"AVGO","trailingPE":37.59,"forwardPE":17.71,"evEbitda":27.08,"beta5y":1.50},
+    {"name":"NVIDIA","ticker":"NVDA","trailingPE":12.81,"forwardPE":8.27,"evEbitda":11.78,"beta5y":2.32}
+  ],
+  "shipments": {
+    "source": "Counterpoint Research global smartphone SoC shipment share. Percentage points. Reference 9.",
+    "periods": ["Q3 2025","Q4 2025","Q1 2026","Q2 2026","Q3 2026"],
+    "MediaTek": [34,31,33,31,28],
+    "Qualcomm": [25,21,22,23,23],
+    "Apple": [17,23,20,19,21],
+    "Samsung": [6,5,7,9,8],
+    "HiSilicon": [4,4,4,5,6]
+  },
+  "quarterly": {
+    "units": "USD billions. Each company has its own product perimeter. References 2, 11, 12, 13.",
+    "qualcommAutoSep26": 1.990, "qualcommAutoSep25": 1.053,
+    "nxpAutoSep26": 2.070, "nxpAutoSep25": 1.837,
+    "broadcomAiNov26": 22.3, "broadcomGroupNov26": 35.442,
+    "nvidiaDataCenterOct26": 107.6, "nvidiaGroupOct26": 115.8
+  }
+}
