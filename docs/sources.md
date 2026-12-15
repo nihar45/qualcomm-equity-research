@@ -15,9 +15,9 @@ The valuation uses the last completed trading session before 15 December 2026. H
 
 ## Market inputs
 
-6. [Yahoo Finance historical prices](https://finance.yahoo.com/quote/QCOM/history/), QCOM, December 14, 2026. Open $155.07, high $155.71, low $148.28, close $148.35.
+6. [Stock Analysis historical prices](https://stockanalysis.com/stocks/qcom/history/), QCOM, December 14, 2026. Open $155.07, high $155.71, low $148.28, close $148.35.
 7. [Investing.com historical quote](https://ca.investing.com/equities/qualcomm-inc-historical-data), same date and closing price. Historical feeds roll forward. Select the valuation date to retrieve the observation.
-8. [BondStats US Treasury market close](https://www.bondstats.org/daily/2026-12-14/), December 14, 2026. The 10-year nominal Treasury yield was 4.86%.
+8. [Federal Reserve Bank of St. Louis, FRED series DGS10](https://fred.stlouisfed.org/series/DGS10), December 14, 2026. The 10-year nominal Treasury yield was 4.86%.
 
 ## Analytical boundaries
 
