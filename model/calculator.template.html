@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualcomm | Valuation calculator</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#152d3a;margin:0;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;padding:32px 5%;margin:auto}header{display:flex;justify-content:space-between;color:#006f68;font-weight:700;font-size:13px;letter-spacing:.09em;border-bottom:2px solid;padding-bottom:12px}
+h1,h2,strong{font:normal 2.5rem/1.12 Georgia,serif;margin:24px 0 12px}h2{font-size:1.6rem}p{max-width:80ch}section{display:grid;grid-template-columns:285px minmax(0,1fr);gap:32px}
+aside{background:white;padding:0 20px 22px;align-self:start;border-top:4px solid #03746c}label{display:block;margin-top:16px;font-size:14px}output{float:right;color:#006f68;font-weight:bold}select,button,input{width:100%;accent-color:#00756e;margin:6px 0;font:inherit}button,select{padding:8px;border:1px solid #617683;border-radius:4px;background:white;color:#152d3a}button{cursor:pointer;background:#143c49;color:white}
+article{min-width:0}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#112f3e;color:#faf9f4;padding:22px;font-size:14px}
+strong{display:block;margin:5px 0;font-size:2rem;color:#a0ead4}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #c6d0cf;padding:6px}td:first-child,th:first-child{text-align:left}small{display:block;font-size:13px;color:#465f67;margin-top:12px}summary{cursor:pointer;color:#006f68;font-weight:bold}details{margin:20px 0}
+@media(max-width:780px){section{display:flex;flex-direction:column;gap:12px}article,aside{width:100%}h1{font-size:2rem}header{font-size:11px}.metrics{padding:14px;gap:10px}strong{font-size:1.65rem}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}aside>*{min-width:0}aside h2,aside small{grid-column:1/-1}label{font-size:13px}output{float:none;display:block}}
+</style>
+<main>
+<header><span>QCOM &nbsp; / &nbsp; NASDAQ</span><span>14 DEC 2026 &nbsp; · &nbsp; USD</span></header>
+<h1>What does Qualcomm’s price require?</h1>
+<p>Start with the base case. Set FY29 data center sales to $15B, then raise IoT to $15B. Watch how much of the gap to the closing price each step explains.</p>
+<section><aside><h2>Assumptions</h2>
+<label>Operating case<select id="scenario"><option>Base</option><option>Bear</option><option>Bull</option></select></label>
+<button id="reset">Reset case</button>
+<!-- controls -->
+<small>Switching cases restores that case’s defaults. Sales sliders change FY29 only, with the resulting scale carried forward. The price slider changes the comparison and reverse valuation at a fixed capital structure.</small>
+</aside>
+<article><div class="metrics" aria-live="polite">
+<div>Fair value per share<strong id="fair"></strong></div><div>Gap to price<strong id="gap"></strong></div>
+<div>FY29 QCT margin<strong id="margin"></strong></div><div>Price-implied margin<strong id="required"></strong></div></div>
+<h2>Can the new businesses cover the loss?</h2><div class="scroll" id="bridge"></div><small>USD billions. Loss is a positive hurdle. A negative hurdle means handsets contribute more than in FY26. Surplus precedes legacy cost changes.</small>
+<h2>From cash flow to share value</h2><div class="scroll" id="cash"></div><p id="walk"></p>
+<details open><summary>How to read the implied margin</summary><p id="explain"></p>
+<p>The solver phases a margin change into the chip division over three years, then carries the resulting consolidated profit margin forward with the same operating leverage. Several combinations of revenue, cost and discount rates can explain a single stock price.</p></details>
+<details><summary>Definitions and sources</summary><p>QCT is the chip business. EBT is pretax income. FCFF equals after-tax operating income less net capital spending and incremental working capital. PV discounts those cash flows to the valuation date. The first PV uses 78% of annual cash flow. Terminal reinvestment equals growth divided by an 18% return on incremental capital.</p>
+<p>Inputs come from Qualcomm’s FY2026 10-K, Q4 release, call and November financing, plus the December 14 Nasdaq close and 10-year Treasury yield. See the report and docs/sources.md for source links and assumptions. Dollar figures use unrounded inputs.</p></details></article></section>
+</main>
+<script>
+/* bundled inputs */
+const byId = id => document.getElementById(id);
+const num = x => x.toFixed(2);
+const percent = x => num(x * 100) + '%';
+const controls = [
+  ['price','Share price ($)',60,240,0.05], ['rate','WACC (%)',7,14,0.0001],
+  ['growth','Terminal growth (%)',0,5,0.1], ['apple','FY26 Apple proxy ($B)',2,7,0.1],
+  ['dc','FY29 data center ($B)',0,25,0.1], ['dcRate','FY29 DC margin (%)',0,40,1],
+  ['iot','FY29 IoT ($B)',5,20,0.1], ['auto','FY29 automotive ($B)',4,16,0.1],
+  ['loss','Handset margin (%)',20,55,1]
+];
+for(const [id, title, min, max, step] of controls) {
+  const label = document.createElement('label');
+  label.innerHTML = title + '<output id="' + id + 'Out"></output><input type="range" id="' + id +
+    '" min="' + min + '" max="' + max + '" step="' + step + '" aria-label="' + title + '">';
+  const note = document.querySelector('aside small');
+  note.before(label);
+  byId(id).oninput = update;
+}
+function reset() {
+  const s = cases[byId('scenario').value];
+  const defaults = [data.market.price, capital(data, common).wacc * 100, common.terminalGrowth * 100,
+    common.appleProxy, s.dc[2], s.dcMargin[2]*100, s.iot[2], s.auto[2], s.handsetMargin*100];
+  controls.forEach(([id], i) => byId(id).value = defaults[i]);
+  update();
+}
+function table(id, headings, rows) {
+  byId(id).innerHTML = '<table><thead><tr>' + headings.map(h => '<th>'+h+'</th>').join('') +
+    '</tr></thead><tbody>' + rows.map(row => '<tr>'+row.map(x => '<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function update(){
+  const x = {};
+  for(const [id] of controls) {
+    x[id] = Number(byId(id).value);
+    byId(id+'Out').value = num(x[id]);
+  }
+  const s = JSON.parse(JSON.stringify(cases[byId('scenario').value]));
+  s.dc[2] = x.dc;
+  s.dcMargin[2] = x.dcRate/100;
+  s.iot[2] = x.iot;
+  s.auto[2] = x.auto;
+  s.handsetMargin = x.loss/100;
+  const c = {...common, appleProxy:x.apple};
+  const options = {price:x.price, wacc:x.rate/100, terminalGrowth:x.growth/100};
+  const r = value(data,c,s,options);
+  const implied = reverse(data,c,s,options);
+  byId('fair').textContent = '$'+num(r.perShare);
+  byId('gap').textContent = percent(r.gap);
+  byId('margin').textContent = percent(r.years[2].qctMargin);
+  byId('required').textContent = percent(implied.margin);
+  table('bridge',['FY','Lost EBT','Auto + IoT','Data center','Surplus'],r.years.slice(0,3).map(y =>
+    [y.year,num(y.lost),num(y.autoGain+y.iotGain),num(y.dcProfit),num(y.replacement-y.lost)]));
+  table('cash',['FY','Sales','EBIT','Net investment','FCFF','PV'],r.years.map(y =>
+    [y.year,num(y.sales),num(y.ebit),num(y.netCapex+y.workingCapital),num(y.fcff),num(y.pv)]));
+  byId('walk').textContent = 'Explicit cash flows worth $'+num(r.explicit)+'B plus $'+num(r.terminalPV)+
+    'B of discounted terminal value give $'+num(r.ev)+'B in enterprise value. Deduct $'+num(-r.bridge)+
+    'B and divide by '+data.market.shares.toFixed(3)+'B shares.';
+  byId('explain').textContent = 'At $'+num(x.price)+', the required change from the modeled FY29 QCT margin is '+
+    num(implied.shift*100)+' percentage points. Each additional point adds $'+num(implied.perPoint)+' per share.';
+}
+byId('scenario').onchange = reset;
+byId('reset').onclick = reset;
+reset();
+</script></html>

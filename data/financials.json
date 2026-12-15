@@ -1,0 +1,26 @@
+{
+  "units": "USD billions except price, EPS, rates and shares in billions",
+  "sources": "docs/sources.md",
+  "FY2024": {
+    "handsets": 24.863, "auto": 2.910, "iot": 5.423, "qct": 33.196, "qctEbt": 9.527,
+    "qtl": 5.572, "qtlEbt": 4.027, "sales": 38.962, "ebit": 10.071,
+    "netIncome": 10.142, "cfo": 12.202, "capex": 1.041, "da": 1.706, "sbc": 2.648
+  },
+  "FY2025": {
+    "handsets": 27.793, "auto": 3.957, "iot": 6.617, "qct": 38.367, "qctEbt": 11.670,
+    "qtl": 5.582, "qtlEbt": 4.043, "sales": 44.284, "ebit": 12.355,
+    "netIncome": 5.541, "cfo": 14.012, "capex": 1.192, "da": 1.602, "sbc": 2.783
+  },
+  "FY2026": {
+    "handsets": 24.072, "auto": 6.004, "iot": 7.132, "qct": 37.208, "qctEbt": 10.101,
+    "qtl": 5.556, "qtlEbt": 4.022, "sales": 43.120, "ebit": 8.658,
+    "netIncome": 13.628, "cfo": 11.145, "capex": 2.494, "da": 1.630, "sbc": 3.452,
+    "otherEbt": -0.607, "otherRevenue": 0.476, "unallocatedRevenue": -0.120,
+    "cash": 4.636, "securities": 3.045, "currentDebt": 2.492, "longDebt": 12.620,
+    "investments": 1.982, "dilutedEps": 12.70
+  },
+  "market": {
+    "closeDate": "2026-12-14", "price": 148.35, "sharesDate": "2026-11-02", "shares": 1.070,
+    "treasury10y": 0.0486, "newNotes": 4.0
+  }
+}

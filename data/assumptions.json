@@ -1,0 +1,32 @@
+{
+  "common": {
+    "tax": 0.17, "beta": 1.2, "erp": 0.0475, "debtCost": 0.055, "terminalGrowth": 0.03,
+    "terminalRoic": 0.18, "wcRate": 0.15, "investmentCredit": 0.5,
+    "netCapexRate": [0.022, 0.018, 0.014, 0.012, 0.011, 0.010, 0.009, 0.008],
+    "appleProxy": 4.5, "stub": 0.78, "otherSales": 0.25,
+    "costGrowth": 0.045, "costBase": 4.6, "qtlMargin": 0.72
+  },
+  "cases": {
+    "Bear": {
+      "appleRetained": [0.20, 0, 0], "otherHandsetGrowth": [-0.08, -0.03, 0],
+      "auto": [7.3, 8, 8.5], "iot": [7.4, 8, 8.8], "dc": [3.5, 5, 7],
+      "handsetMargin": 0.45, "autoMargin": 0.20, "iotMargin": 0.22,
+      "dcMargin": [-0.13, 0, 0.10], "legacyAdjustment": [-1.0, -0.65, -0.4],
+      "qtlGrowth": -0.02, "fadeGrowth": [0.05, 0.045, 0.04, 0.035, 0.03], "marginLift": 0.015
+    },
+    "Base": {
+      "appleRetained": [0.30, 0.06, 0], "otherHandsetGrowth": [-0.04, 0.03, 0.04],
+      "auto": [8.2, 9.2, 10], "iot": [8, 9.4, 11], "dc": [5, 8, 12],
+      "handsetMargin": 0.40, "autoMargin": 0.25, "iotMargin": 0.28,
+      "dcMargin": [-0.05, 0.12, 0.21], "legacyAdjustment": [-0.7, 0, 0.35],
+      "qtlGrowth": 0.01, "fadeGrowth": [0.10, 0.085, 0.07, 0.055, 0.04], "marginLift": 0.02
+    },
+    "Bull": {
+      "appleRetained": [0.40, 0.10, 0], "otherHandsetGrowth": [0, 0.05, 0.06],
+      "auto": [8.5, 10, 11], "iot": [8.4, 11, 14.5], "dc": [5.5, 10.5, 16],
+      "handsetMargin": 0.35, "autoMargin": 0.30, "iotMargin": 0.32,
+      "dcMargin": [0, 0.18, 0.27], "legacyAdjustment": [-0.4, 0.3, 0.8],
+      "qtlGrowth": 0.025, "fadeGrowth": [0.12, 0.10, 0.08, 0.06, 0.045], "marginLift": 0.015
+    }
+  }
+}
